@@ -11,33 +11,9 @@
 .env.*
 !.env.example
 
-# Python
-__pycache__/
-*.py[cod]
-.pytest_cache/
-.mypy_cache/
-.ruff_cache/
-.coverage
-htmlcov/
-
-# Python environments
-.venv/
-venv/
-env/
-backend/.venv/
-
-# Python builds
-build/
-dist/
-*.egg-info/
-
-# Database files
-*.db
-*.sqlite
-*.sqlite3
-
-# Node / Next.js
+# Node / Next.js / TypeScript Build Outputs
 node_modules/
+dist/
 .next/
 out/
 .vercel/
