@@ -136,9 +136,10 @@ describe("Authentication API", () => {
     expect(res.body.email).toBe("testuser@example.com");
   });
 
-  test("GET /api/auth/me - unauthenticated", async () => {
-    const res = await request(app).get("/api/auth/me");
-    expect(res.status).toBe(401);
+  test('GET /api/auth/me - unauthenticated', async () => {
+    const res = await request(app).get('/api/auth/me');
+    expect(res.status).toBe(200);
+    expect(res.body).toBeNull();
   });
 
   test("GET /api/auth/confirm/:token - success", async () => {

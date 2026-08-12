@@ -5,7 +5,7 @@ import jwt from "jsonwebtoken";
 import { settings } from "../config/index.js";
 import { User, IUser } from "../models/User.js";
 import { sendVerificationEmail } from "../services/email.js";
-import { getCurrentUser } from "../middleware/auth.js";
+import { getCurrentUser, getOptionalCurrentUser } from "../middleware/auth.js";
 
 const router = Router();
 
@@ -145,9 +145,9 @@ router.post("/logout", async (req: Request, res: Response) => {
 });
 
 // 4. GET /me
-router.get("/me", getCurrentUser, (req: Request, res: Response) => {
+router.get('/me', getOptionalCurrentUser, (req: Request, res: Response) => {
   if (!req.user) {
-    return res.status(401).json({ detail: "Not authenticated" });
+    return res.json(null);
   }
   return res.json(formatUserResponse(req.user));
 });
