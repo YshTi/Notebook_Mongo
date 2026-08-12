@@ -4,9 +4,9 @@ A modern, production-grade full-stack task management application designed for b
 
 ## 🔗 Live Deployments
 
-- **Frontend (Vercel):** [App Link](https://notebook-python-fast-api.vercel.app)
-- **Backend (Render):** [API Link](https://notebook-python-fastapi.onrender.com)
-- **Backend Docs:** [Documentation](https://notebook-python-fastapi.onrender.com/docs)
+- **Frontend (Vercel):** [App Link](https://notebook-mongo.vercel.app)
+- **Backend (Render):** [API Link](https://notebook-mongo.onrender.com)
+- **Backend Docs:** [Documentation](https://notebook-mongo.onrender.com/docs)
 
 ---
 
