@@ -1,9 +1,6 @@
 "use client";
 
-import type {
-  TaskSort,
-  TaskStatus,
-} from "@/lib/types";
+import type { TaskSort, TaskStatus } from "@/lib/types";
 import { Dropdown } from "@/components/dropdown/dropdown";
 
 import styles from "./task-filters.module.css";
@@ -13,10 +10,7 @@ type TaskSearchProps = {
   onSearchChange: (value: string) => void;
 };
 
-export function TaskSearch({
-  search,
-  onSearchChange,
-}: TaskSearchProps) {
+export function TaskSearch({ search, onSearchChange }: TaskSearchProps) {
   return (
     <input
       type="search"

@@ -12,7 +12,13 @@ type ConfirmModalProps = {
   onCancel: () => void;
 };
 
-export function ConfirmModal({ isOpen, title, message, onConfirm, onCancel }: ConfirmModalProps) {
+export function ConfirmModal({
+  isOpen,
+  title,
+  message,
+  onConfirm,
+  onCancel,
+}: ConfirmModalProps) {
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
@@ -48,7 +54,7 @@ export function ConfirmModal({ isOpen, title, message, onConfirm, onCancel }: Co
   return createPortal(
     <AnimatePresence>
       {isOpen && (
-        <motion.div 
+        <motion.div
           className={styles.backdrop}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -69,13 +75,17 @@ export function ConfirmModal({ isOpen, title, message, onConfirm, onCancel }: Co
             <h3 className={styles.title}>{title}</h3>
             <p className={styles.message}>{message}</p>
             <div className={styles.actions}>
-              <button onClick={onCancel} className={styles.cancelButton}>Cancel</button>
-              <button onClick={onConfirm} className={styles.confirmButton}>Delete</button>
+              <button onClick={onCancel} className={styles.cancelButton}>
+                Cancel
+              </button>
+              <button onClick={onConfirm} className={styles.confirmButton}>
+                Delete
+              </button>
             </div>
           </motion.div>
         </motion.div>
       )}
     </AnimatePresence>,
-    document.body
+    document.body,
   );
 }

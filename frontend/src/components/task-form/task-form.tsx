@@ -1,9 +1,6 @@
 "use client";
 
-import {
-  FormEvent,
-  useState,
-} from "react";
+import { FormEvent, useState } from "react";
 
 import type { Task, TaskCreate } from "@/lib/types";
 
@@ -19,9 +16,7 @@ import styles from "./task-form.module.css";
 
 type TaskFormProps = {
   initialData?: Task;
-  onSubmit: (
-    taskData: TaskCreate,
-  ) => Promise<void>;
+  onSubmit: (taskData: TaskCreate) => Promise<void>;
   onCancel?: () => void;
   onPriorityChange?: (priority: number) => void;
 };
@@ -35,43 +30,44 @@ export function TaskForm({
   onPriorityChange,
 }: TaskFormProps) {
   const [title, setTitle] = useState(initialData?.title ?? "");
-  const [description, setDescription] =
-    useState(initialData?.description ?? "");
-  const [priority, setPriority] =
-    useState(initialData?.priority ?? 5);
-  const [isUrgent, setIsUrgent] =
-    useState(initialData?.is_urgent ?? false);
-  
+  const [description, setDescription] = useState(
+    initialData?.description ?? "",
+  );
+  const [priority, setPriority] = useState(initialData?.priority ?? 5);
+  const [isUrgent, setIsUrgent] = useState(initialData?.is_urgent ?? false);
+
   // Use a Date object for the DatePicker
   const [deadline, setDeadline] = useState<Date | null>(
-    initialData?.deadline ? new Date(initialData.deadline) : null
+    initialData?.deadline ? new Date(initialData.deadline) : null,
   );
 
-  const [isSubmitting, setIsSubmitting] =
-    useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState("");
 
   let rawTextLength = 0;
-  if (description && description !== '<p><br></p>' && description !== '<p></p>') {
-    const stripped = description.replace(/<[^>]*>?/gm, '').replace(/&nbsp;/g, ' ');
+  if (
+    description &&
+    description !== "<p><br></p>" &&
+    description !== "<p></p>"
+  ) {
+    const stripped = description
+      .replace(/<[^>]*>?/gm, "")
+      .replace(/&nbsp;/g, " ");
     rawTextLength = stripped.length;
   }
-  
+
   // Enforce 1000 *visible* characters on frontend.
   // Backend allows 5000 total HTML characters, preventing DB crashes while giving plenty of room for markup.
   const isDescriptionTooLong = rawTextLength > 1000;
-  
+
   const [now] = useState(() => Date.now());
   const isDeadlineInvalid = deadline ? deadline.getTime() <= now : false;
 
-  async function handleSubmit(
-    event: FormEvent<HTMLFormElement>,
-  ) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
     const normalizedTitle = title.trim();
-    const normalizedDescription =
-      description.trim();
+    const normalizedDescription = description.trim();
 
     if (!normalizedTitle) {
       setError("Task title is required.");
@@ -80,13 +76,8 @@ export function TaskForm({
 
     const deadlineIso = deadline ? deadline.toISOString() : null;
 
-    if (
-      deadline &&
-      deadline.getTime() <= Date.now()
-    ) {
-      setError(
-        "Deadline must be in the future.",
-      );
+    if (deadline && deadline.getTime() <= Date.now()) {
+      setError("Deadline must be in the future.");
       return;
     }
 
@@ -96,8 +87,7 @@ export function TaskForm({
     try {
       await onSubmit({
         title: normalizedTitle,
-        description:
-          normalizedDescription || undefined,
+        description: normalizedDescription || undefined,
         priority,
         is_urgent: isUrgent,
         deadline: deadlineIso,
@@ -122,14 +112,11 @@ export function TaskForm({
   }
 
   return (
-    <form
-      className={styles.form}
-      onSubmit={handleSubmit}
-    >
+    <form className={styles.form} onSubmit={handleSubmit}>
       <div className={styles.header}>
         <h2 className={styles.title}>
-          {initialData 
-            ? "Update details, priority and deadline." 
+          {initialData
+            ? "Update details, priority and deadline."
             : "Add details, priority and an optional deadline."}
         </h2>
       </div>
@@ -137,27 +124,18 @@ export function TaskForm({
       <div className={styles.fields}>
         <div className={styles.field}>
           <div className={styles.labelRow}>
-            <label
-              className={styles.label}
-              htmlFor="task-title"
-            >
+            <label className={styles.label} htmlFor="task-title">
               Title
             </label>
 
-            <span
-              className={styles.characterCount}
-            >
-              {title.length}/200
-            </span>
+            <span className={styles.characterCount}>{title.length}/200</span>
           </div>
 
           <input
             id="task-title"
             type="text"
             value={title}
-            onChange={(event) =>
-              setTitle(event.target.value)
-            }
+            onChange={(event) => setTitle(event.target.value)}
             maxLength={200}
             disabled={isSubmitting}
             placeholder="For example: Finish the frontend"
@@ -167,11 +145,7 @@ export function TaskForm({
 
         <div className={styles.field}>
           <div className={styles.labelRow}>
-            <label
-              className={styles.label}
-            >
-              Description
-            </label>
+            <label className={styles.label}>Description</label>
 
             <span
               className={`${styles.characterCount} ${isDescriptionTooLong ? styles.characterCountError : ""}`}
@@ -193,18 +167,11 @@ export function TaskForm({
 
         <div className={styles.field}>
           <div className={styles.labelRow}>
-            <label
-              className={styles.label}
-              htmlFor="task-priority"
-            >
+            <label className={styles.label} htmlFor="task-priority">
               Priority
             </label>
 
-            <span
-              className={styles.priorityValue}
-            >
-              {priority}
-            </span>
+            <span className={styles.priorityValue}>{priority}</span>
           </div>
 
           <input
@@ -231,10 +198,7 @@ export function TaskForm({
         </div>
 
         <div className={styles.field}>
-          <label
-            className={styles.label}
-            htmlFor="task-deadline"
-          >
+          <label className={styles.label} htmlFor="task-deadline">
             Deadline
           </label>
 
@@ -255,7 +219,11 @@ export function TaskForm({
               minDate={new Date()}
               showPopperArrow={false}
             />
-            <Icon name="icon-calendar" className={styles.calendarIcon} aria-hidden="true" />
+            <Icon
+              name="icon-calendar"
+              className={styles.calendarIcon}
+              aria-hidden="true"
+            />
           </div>
         </div>
 
@@ -263,11 +231,7 @@ export function TaskForm({
           <input
             type="checkbox"
             checked={isUrgent}
-            onChange={(event) =>
-              setIsUrgent(
-                event.target.checked,
-              )
-            }
+            onChange={(event) => setIsUrgent(event.target.checked)}
             disabled={isSubmitting}
           />
 
@@ -276,11 +240,9 @@ export function TaskForm({
       </div>
 
       {(error || isDeadlineInvalid) && (
-        <p
-          className={styles.error}
-          role="alert"
-        >
-          {error || (isDeadlineInvalid ? "Deadline must be in the future." : "")}
+        <p className={styles.error} role="alert">
+          {error ||
+            (isDeadlineInvalid ? "Deadline must be in the future." : "")}
         </p>
       )}
 
@@ -298,13 +260,18 @@ export function TaskForm({
         <button
           type="submit"
           disabled={
-            isSubmitting || !title.trim() || isDescriptionTooLong || isDeadlineInvalid
+            isSubmitting ||
+            !title.trim() ||
+            isDescriptionTooLong ||
+            isDeadlineInvalid
           }
           className={styles.submitButton}
         >
           {isSubmitting
             ? "Saving..."
-            : (initialData ? "Save changes" : "Add task")}
+            : initialData
+              ? "Save changes"
+              : "Add task"}
         </button>
       </div>
     </form>

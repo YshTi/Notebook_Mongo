@@ -13,21 +13,12 @@ import styles from "./task-item.module.css";
 type TaskItemProps = {
   task: Task;
   isUpdating?: boolean;
-  onToggle: (
-    task: Task,
-  ) => Promise<void>;
-  onUpdate: (
-    taskId: number,
-    updates: TaskUpdate,
-  ) => Promise<void>;
-  onDelete: (
-    taskId: number,
-  ) => Promise<void>;
+  onToggle: (task: Task) => Promise<void>;
+  onUpdate: (taskId: number, updates: TaskUpdate) => Promise<void>;
+  onDelete: (taskId: number) => Promise<void>;
 };
 
-function getPriorityClass(
-  priority: number,
-): string {
+function getPriorityClass(priority: number): string {
   if (priority >= 8) {
     return styles.highPriority;
   }
@@ -39,9 +30,7 @@ function getPriorityClass(
   return styles.lowPriority;
 }
 
-function formatDate(
-  value: string,
-): string {
+function formatDate(value: string): string {
   return new Date(value).toLocaleString();
 }
 
@@ -94,10 +83,7 @@ export function TaskItem({
   // isEditing does not return early anymore, we will just conditionally render the Modal at the end of the return statement
 
   const cardInner = (
-    <div 
-      className={styles.clickableCardArea}
-      onClick={() => setIsZoomed(true)}
-    >
+    <div className={styles.clickableCardArea} onClick={() => setIsZoomed(true)}>
       <div className={styles.topBar}>
         <div className={styles.topBarLeft}>
           <button
@@ -120,24 +106,16 @@ export function TaskItem({
 
           <span
             className={`${styles.statusBadge} ${
-              task.is_done
-                ? styles.doneBadge
-                : styles.undoneBadge
+              task.is_done ? styles.doneBadge : styles.undoneBadge
             }`}
           >
-            {task.is_done
-              ? "Done"
-              : "Todo"}
+            {task.is_done ? "Done" : "Todo"}
           </span>
         </div>
 
         <div className={styles.topBarRight}>
           {task.is_urgent && !task.is_done && (
-            <span
-              className={styles.urgentBadge}
-            >
-              Urgent
-            </span>
+            <span className={styles.urgentBadge}>Urgent</span>
           )}
 
           <span
@@ -151,12 +129,10 @@ export function TaskItem({
       </div>
 
       <div className={styles.content}>
-        <h3 className={styles.title}>
-          {task.title}
-        </h3>
+        <h3 className={styles.title}>{task.title}</h3>
 
         {task.description && (
-          <div 
+          <div
             className={styles.description}
             dangerouslySetInnerHTML={{ __html: task.description }}
           />
@@ -220,16 +196,14 @@ export function TaskItem({
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, x: -20 }}
-      className={`${styles.taskItem} ${
-        task.is_done ? styles.completed : ""
-      }`}
+      className={`${styles.taskItem} ${task.is_done ? styles.completed : ""}`}
     >
       {cardInner}
-      
+
       {isEditing && (
-        <Modal 
-          title="Edit Task" 
-          priorityText={`Priority ${editPriority}`} 
+        <Modal
+          title="Edit Task"
+          priorityText={`Priority ${editPriority}`}
           priorityLevel={editPriority}
           onClose={() => setIsEditing(false)}
         >
@@ -243,11 +217,17 @@ export function TaskItem({
       )}
 
       {isZoomed && (
-        <div className={styles.zoomedOverlay} onClick={(e) => { e.stopPropagation(); setIsZoomed(false); }}>
+        <div
+          className={styles.zoomedOverlay}
+          onClick={(e) => {
+            e.stopPropagation();
+            setIsZoomed(false);
+          }}
+        >
           <div className={styles.zoomedHint}>
             Tap anywhere or press Esc to close
           </div>
-          <article 
+          <article
             className={`${styles.taskItem} ${styles.zoomedTaskItem} ${task.is_done ? styles.completed : ""}`}
             onClick={(e) => e.stopPropagation()}
           >

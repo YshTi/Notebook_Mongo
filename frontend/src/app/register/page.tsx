@@ -11,7 +11,7 @@ import { ThemeToggle } from "@/components/theme-toggle/theme-toggle";
 export default function RegisterPage() {
   const { user, register } = useAuth();
   const router = useRouter();
-  
+
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [name, setName] = useState("");
@@ -38,7 +38,10 @@ export default function RegisterPage() {
       setPassword("");
       setName("");
     } catch (err) {
-      const msg = err instanceof Error ? err.message : "Registration failed. Please check the form data.";
+      const msg =
+        err instanceof Error
+          ? err.message
+          : "Registration failed. Please check the form data.";
       setError(msg);
     } finally {
       setIsLoading(false);
@@ -53,19 +56,24 @@ export default function RegisterPage() {
       <div className={styles.card}>
         <div className={styles.header}>
           <h1 className={styles.title}>Create Account</h1>
-          <p className={styles.subtitle}>Register to sync and secure your private task list</p>
+          <p className={styles.subtitle}>
+            Register to sync and secure your private task list
+          </p>
         </div>
 
         {success && (
           <div className={styles.successAlert}>
-            Registration successful! Verification link has been sent to your email (simulated in backend logs if Brevo API is off).
+            Registration successful! Verification link has been sent to your
+            email (simulated in backend logs if Brevo API is off).
           </div>
         )}
         {error && <div className={styles.errorAlert}>{error}</div>}
 
         <form onSubmit={handleSubmit} className={styles.form}>
           <div className={styles.inputGroup}>
-            <label htmlFor="name" className={styles.label}>Full Name</label>
+            <label htmlFor="name" className={styles.label}>
+              Full Name
+            </label>
             <input
               id="name"
               type="text"
@@ -77,7 +85,9 @@ export default function RegisterPage() {
           </div>
 
           <div className={styles.inputGroup}>
-            <label htmlFor="email" className={styles.label}>Email Address</label>
+            <label htmlFor="email" className={styles.label}>
+              Email Address
+            </label>
             <input
               id="email"
               type="email"
@@ -90,7 +100,9 @@ export default function RegisterPage() {
           </div>
 
           <div className={styles.inputGroup}>
-            <label htmlFor="password" className={styles.label}>Password</label>
+            <label htmlFor="password" className={styles.label}>
+              Password
+            </label>
             <input
               id="password"
               type="password"

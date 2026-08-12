@@ -17,7 +17,9 @@ body {
   background: var(--color-bg-subtle);
   color: var(--color-text-primary);
   font-family: Arial, Helvetica, sans-serif;
-  transition: background-color 0.3s ease, color 0.3s ease;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
 }
 
 /* React Datepicker Dark Mode Overrides */
@@ -96,5 +98,3 @@ body {
 :root[data-theme="dark"] .ql-editor.ql-blank::before {
   color: var(--color-gray-400) !important;
 }
-
-

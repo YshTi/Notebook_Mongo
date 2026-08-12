@@ -10,7 +10,7 @@ function LoginForm() {
   const { user, login } = useAuth();
   const router = useRouter();
   const searchParams = useSearchParams();
-  
+
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
@@ -47,7 +47,10 @@ function LoginForm() {
       await login({ email, password });
       router.push("/");
     } catch (err) {
-      const msg = err instanceof Error ? err.message : "Failed to log in. Please check your credentials.";
+      const msg =
+        err instanceof Error
+          ? err.message
+          : "Failed to log in. Please check your credentials.";
       setError(msg);
     } finally {
       setIsLoading(false);
@@ -58,15 +61,21 @@ function LoginForm() {
     <div className={styles.card}>
       <div className={styles.header}>
         <h1 className={styles.title}>Welcome Back</h1>
-        <p className={styles.subtitle}>Sign in to save and manage your private tasks</p>
+        <p className={styles.subtitle}>
+          Sign in to save and manage your private tasks
+        </p>
       </div>
 
-      {successMessage && <div className={styles.successAlert}>{successMessage}</div>}
+      {successMessage && (
+        <div className={styles.successAlert}>{successMessage}</div>
+      )}
       {error && <div className={styles.errorAlert}>{error}</div>}
 
       <form onSubmit={handleSubmit} className={styles.form}>
         <div className={styles.inputGroup}>
-          <label htmlFor="email" className={styles.label}>Email Address</label>
+          <label htmlFor="email" className={styles.label}>
+            Email Address
+          </label>
           <input
             id="email"
             type="email"
@@ -79,7 +88,9 @@ function LoginForm() {
         </div>
 
         <div className={styles.inputGroup}>
-          <label htmlFor="password" className={styles.label}>Password</label>
+          <label htmlFor="password" className={styles.label}>
+            Password
+          </label>
           <input
             id="password"
             type="password"
@@ -124,7 +135,13 @@ export default function LoginPage() {
       <div className={styles.themeTogglePosition}>
         <ThemeToggle />
       </div>
-      <Suspense fallback={<div className={styles.card}><p>Loading...</p></div>}>
+      <Suspense
+        fallback={
+          <div className={styles.card}>
+            <p>Loading...</p>
+          </div>
+        }
+      >
         <LoginForm />
       </Suspense>
     </div>

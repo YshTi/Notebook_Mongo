@@ -28,11 +28,7 @@ export type TaskUpdate = {
   deadline?: string | null;
 };
 
-export type TaskStatus =
-  | "all"
-  | "undone"
-  | "urgent"
-  | "done";
+export type TaskStatus = "all" | "undone" | "urgent" | "done";
 
 export type TaskSort =
   | "created_desc"

@@ -1,12 +1,11 @@
 "use client";
 
-import {
-  useCallback,
-  useEffect,
-  useState,
-} from "react";
+import { useCallback, useEffect, useState } from "react";
 
-import { TaskSearch, TaskSelects } from "@/components/task-filters/task-filters";
+import {
+  TaskSearch,
+  TaskSelects,
+} from "@/components/task-filters/task-filters";
 import { Summary } from "@/components/summary/summary";
 import { TaskForm } from "@/components/task-form/task-form";
 import { TaskList } from "@/components/task-list/task-list";
@@ -36,107 +35,94 @@ import styles from "./page.module.css";
 export default function HomePage() {
   const { user, logout } = useAuth();
 
-  const [tasks, setTasks] =
-    useState<Task[]>([]);
-  const [search, setSearch] =
-    useState("");
-  const [status, setStatus] =
-    useState<TaskStatus>("all");
-  const [sort, setSort] =
-    useState<TaskSort>("created_desc");
+  const [tasks, setTasks] = useState<Task[]>([]);
+  const [search, setSearch] = useState("");
+  const [status, setStatus] = useState<TaskStatus>("all");
+  const [sort, setSort] = useState<TaskSort>("created_desc");
   const [stats, setStats] = useState<TaskStats | null>(null);
   const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
 
-  const [isLoading, setIsLoading] =
-    useState(true);
-  const [
-    updatingTaskId,
-    setUpdatingTaskId,
-  ] = useState<number | null>(null);
-  const [error, setError] =
-    useState("");
+  const [isLoading, setIsLoading] = useState(true);
+  const [updatingTaskId, setUpdatingTaskId] = useState<number | null>(null);
+  const [error, setError] = useState("");
 
-  const loadTasks = useCallback(
-    async () => {
-      setIsLoading(true);
-      setError("");
+  const loadTasks = useCallback(async () => {
+    setIsLoading(true);
+    setError("");
 
-      try {
-        const [loadedTasks, loadedStats] = await Promise.all([
-          getTasks({
-            search,
-            status,
-            sort,
-          }),
-          getTasksStats(),
-        ]);
+    try {
+      const [loadedTasks, loadedStats] = await Promise.all([
+        getTasks({
+          search,
+          status,
+          sort,
+        }),
+        getTasksStats(),
+      ]);
 
-        setTasks(loadedTasks);
-        setStats(loadedStats);
-      } catch (caughtError) {
-        setError(
-          caughtError instanceof Error
-            ? caughtError.message
-            : "Could not load tasks.",
-        );
-      } finally {
-        setIsLoading(false);
-      }
-    },
-    [search, status, sort],
-  );
+      setTasks(loadedTasks);
+      setStats(loadedStats);
+    } catch (caughtError) {
+      setError(
+        caughtError instanceof Error
+          ? caughtError.message
+          : "Could not load tasks.",
+      );
+    } finally {
+      setIsLoading(false);
+    }
+  }, [search, status, sort]);
 
   useEffect(() => {
-    const timeoutId =
-      window.setTimeout(() => {
-        void loadTasks();
-      }, 250);
+    const timeoutId = window.setTimeout(() => {
+      void loadTasks();
+    }, 250);
 
     return () => {
       window.clearTimeout(timeoutId);
     };
   }, [loadTasks, user]);
 
-  async function handleCreate(
-    taskData: TaskCreate,
-  ) {
+  async function handleCreate(taskData: TaskCreate) {
     try {
       await createTask(taskData);
       setIsCreateModalOpen(false);
       await loadTasks();
       toast.success("Task created successfully!");
     } catch (caughtError) {
-      const msg = caughtError instanceof Error ? caughtError.message : "Could not add task.";
+      const msg =
+        caughtError instanceof Error
+          ? caughtError.message
+          : "Could not add task.";
       setError(msg);
       toast.error(msg);
     }
   }
 
-  async function handleToggle(
-    task: Task,
-  ) {
+  async function handleToggle(task: Task) {
     setUpdatingTaskId(task.id);
     setError("");
 
     try {
-      const updatedTask =
-        await updateTask(task.id, {
-          is_done: !task.is_done,
-        });
+      const updatedTask = await updateTask(task.id, {
+        is_done: !task.is_done,
+      });
 
       setTasks((currentTasks) =>
-        currentTasks.map(
-          (currentTask) =>
-            currentTask.id === task.id
-              ? updatedTask
-              : currentTask,
+        currentTasks.map((currentTask) =>
+          currentTask.id === task.id ? updatedTask : currentTask,
         ),
       );
 
       await loadTasks();
-      toast.success(task.is_done ? "Task marked as Todo" : "Task marked as Done");
+      toast.success(
+        task.is_done ? "Task marked as Todo" : "Task marked as Done",
+      );
     } catch (caughtError) {
-      const msg = caughtError instanceof Error ? caughtError.message : "Could not update the task.";
+      const msg =
+        caughtError instanceof Error
+          ? caughtError.message
+          : "Could not update the task.";
       setError(msg);
       toast.error(msg);
     } finally {
@@ -144,9 +130,7 @@ export default function HomePage() {
     }
   }
 
-  async function handleDelete(
-    taskId: number,
-  ) {
+  async function handleDelete(taskId: number) {
     setUpdatingTaskId(taskId);
     setError("");
 
@@ -155,7 +139,10 @@ export default function HomePage() {
       await loadTasks();
       toast.success("Task deleted successfully!");
     } catch (caughtError) {
-      const msg = caughtError instanceof Error ? caughtError.message : "Could not delete the task.";
+      const msg =
+        caughtError instanceof Error
+          ? caughtError.message
+          : "Could not delete the task.";
       setError(msg);
       toast.error(msg);
     } finally {
@@ -163,30 +150,26 @@ export default function HomePage() {
     }
   }
 
-  async function handleUpdate(
-    taskId: number,
-    updates: TaskUpdate,
-  ) {
+  async function handleUpdate(taskId: number, updates: TaskUpdate) {
     setUpdatingTaskId(taskId);
     setError("");
 
     try {
-      const updatedTask =
-        await updateTask(taskId, updates);
+      const updatedTask = await updateTask(taskId, updates);
 
       setTasks((currentTasks) =>
-        currentTasks.map(
-          (currentTask) =>
-            currentTask.id === taskId
-              ? updatedTask
-              : currentTask,
+        currentTasks.map((currentTask) =>
+          currentTask.id === taskId ? updatedTask : currentTask,
         ),
       );
 
       await loadTasks();
       toast.success("Task updated successfully!");
     } catch (caughtError) {
-      const msg = caughtError instanceof Error ? caughtError.message : "Could not update the task.";
+      const msg =
+        caughtError instanceof Error
+          ? caughtError.message
+          : "Could not update the task.";
       setError(msg);
       toast.error(msg);
     } finally {
@@ -199,17 +182,29 @@ export default function HomePage() {
       {/* Warning Banners based on authentication status */}
       {!user ? (
         <div className={styles.demoBanner}>
-          <span>🔒 You are viewing the public demo task list. Anyone can view/edit these tasks. </span>
-          <Link href="/login" className={styles.bannerLink}>Log in</Link>
+          <span>
+            🔒 You are viewing the public demo task list. Anyone can view/edit
+            these tasks.{" "}
+          </span>
+          <Link href="/login" className={styles.bannerLink}>
+            Log in
+          </Link>
           <span> or </span>
-          <Link href="/register" className={styles.bannerLink}>Register</Link>
+          <Link href="/register" className={styles.bannerLink}>
+            Register
+          </Link>
           <span> to manage your private lists.</span>
         </div>
       ) : (
         !user.is_verified && (
           <div className={styles.verifyBanner}>
-            <span>⚠️ Your email is not verified. Please check your inbox for the confirmation link from Brevo. </span>
-            <Link href="/profile" className={styles.bannerLink}>Profile settings</Link>
+            <span>
+              ⚠️ Your email is not verified. Please check your inbox for the
+              confirmation link from Brevo.{" "}
+            </span>
+            <Link href="/profile" className={styles.bannerLink}>
+              Profile settings
+            </Link>
           </div>
         )
       )}
@@ -218,16 +213,17 @@ export default function HomePage() {
         <header className={styles.header}>
           <div>
             <div className={styles.topHeader}>
-              <p className={styles.eyebrow}>
-                Junior Full-Stack Assignment
-              </p>
-              
+              <p className={styles.eyebrow}>Junior Full-Stack Assignment</p>
+
               {/* Auth navigation controls */}
               <div className={styles.authSection}>
                 {user ? (
                   <div className={styles.userInfo}>
                     <span className={styles.userGreet}>
-                      Hello, <Link href="/profile" className={styles.profileLink}>{user.name || user.email}</Link>
+                      Hello,{" "}
+                      <Link href="/profile" className={styles.profileLink}>
+                        {user.name || user.email}
+                      </Link>
                     </span>
                     <button onClick={logout} className={styles.logoutBtn}>
                       Logout
@@ -235,24 +231,25 @@ export default function HomePage() {
                   </div>
                 ) : (
                   <div className={styles.authLinks}>
-                    <Link href="/login" className={styles.authLink}>Login</Link>
+                    <Link href="/login" className={styles.authLink}>
+                      Login
+                    </Link>
                     <span className={styles.separator}>|</span>
-                    <Link href="/register" className={styles.authLink}>Register</Link>
+                    <Link href="/register" className={styles.authLink}>
+                      Register
+                    </Link>
                   </div>
                 )}
               </div>
             </div>
 
             <div className={styles.titleWrapper}>
-              <h1 className={styles.title}>
-                Task Manager
-              </h1>
+              <h1 className={styles.title}>Task Manager</h1>
               <ThemeToggle />
             </div>
 
             <p className={styles.subtitle}>
-              Create, search, filter and
-              prioritize your tasks.
+              Create, search, filter and prioritize your tasks.
             </p>
           </div>
 
@@ -284,10 +281,7 @@ export default function HomePage() {
             </div>
 
             {error && (
-              <div
-                className={styles.error}
-                role="alert"
-              >
+              <div className={styles.error} role="alert">
                 {error}
               </div>
             )}
@@ -295,9 +289,7 @@ export default function HomePage() {
             <TaskList
               tasks={tasks}
               isLoading={isLoading}
-              updatingTaskId={
-                updatingTaskId
-              }
+              updatingTaskId={updatingTaskId}
               onToggle={handleToggle}
               onDelete={handleDelete}
               onUpdate={handleUpdate}

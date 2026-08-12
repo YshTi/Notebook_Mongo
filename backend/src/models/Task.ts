@@ -1,5 +1,5 @@
-import mongoose, { Schema, Document } from 'mongoose';
-import { getNextSequenceValue } from './Counter.js';
+import mongoose, { Schema, Document } from "mongoose";
+import { getNextSequenceValue } from "./Counter.js";
 
 export interface ITask extends Document {
   id: number;
@@ -41,10 +41,10 @@ const TaskSchema: Schema = new Schema({
   updated_at: { type: Date, default: Date.now },
 });
 
-TaskSchema.pre<ITask>('save', async function (next) {
+TaskSchema.pre<ITask>("save", async function (next) {
   if (this.isNew && this.id === undefined) {
     try {
-      this.id = await getNextSequenceValue('taskId');
+      this.id = await getNextSequenceValue("taskId");
     } catch (err: any) {
       return next(err);
     }
@@ -53,4 +53,4 @@ TaskSchema.pre<ITask>('save', async function (next) {
   next();
 });
 
-export const Task = mongoose.model<ITask>('Task', TaskSchema);
+export const Task = mongoose.model<ITask>("Task", TaskSchema);

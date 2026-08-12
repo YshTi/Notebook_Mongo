@@ -1,26 +1,26 @@
 .searchInput {
-    min-height: 42px;
-    border: 1px solid var(--color-gray-300);
-    border-radius: 13px;
-    background: var(--color-white);
-    color: var(--color-gray-900);
-    font: inherit;
-    outline: none;
-    width: 100%;
-    padding: 10px 13px;
+  min-height: 42px;
+  border: 1px solid var(--color-gray-300);
+  border-radius: 13px;
+  background: var(--color-white);
+  color: var(--color-gray-900);
+  font: inherit;
+  outline: none;
+  width: 100%;
+  padding: 10px 13px;
 }
 
 .searchInput:focus {
-    border-color: var(--color-primary);
-    box-shadow: 0 0 0 4px rgb(37 99 235 / 0.1);
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 4px rgb(37 99 235 / 0.1);
 }
 
 .dropdownWrapper {
-    min-width: 96px;
+  min-width: 96px;
 }
 
 @media (min-width: 768px) {
-    .sortDropdown {
-        min-width: 196px;
-    }
+  .sortDropdown {
+    min-width: 196px;
+  }
 }

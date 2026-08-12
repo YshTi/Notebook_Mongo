@@ -1,5 +1,5 @@
-import mongoose, { Schema, Document } from 'mongoose';
-import { getNextSequenceValue } from './Counter.js';
+import mongoose, { Schema, Document } from "mongoose";
+import { getNextSequenceValue } from "./Counter.js";
 
 export interface IUser extends Document {
   id: number;
@@ -37,10 +37,10 @@ const UserSchema: Schema = new Schema({
   created_at: { type: Date, default: Date.now },
 });
 
-UserSchema.pre<IUser>('save', async function (next) {
+UserSchema.pre<IUser>("save", async function (next) {
   if (this.isNew && this.id === undefined) {
     try {
-      this.id = await getNextSequenceValue('userId');
+      this.id = await getNextSequenceValue("userId");
     } catch (err: any) {
       return next(err);
     }
@@ -48,4 +48,4 @@ UserSchema.pre<IUser>('save', async function (next) {
   next();
 });
 
-export const User = mongoose.model<IUser>('User', UserSchema);
+export const User = mongoose.model<IUser>("User", UserSchema);

@@ -1,5 +1,5 @@
-import mongoose from 'mongoose';
-import { settings } from './index.js';
+import mongoose from "mongoose";
+import { settings } from "./index.js";
 
 export async function connectDB(): Promise<typeof mongoose> {
   try {
@@ -7,7 +7,7 @@ export async function connectDB(): Promise<typeof mongoose> {
     console.log(`MongoDB Connected: ${conn.connection.host}`);
     return conn;
   } catch (error) {
-    console.error('Error connecting to MongoDB:', error);
+    console.error("Error connecting to MongoDB:", error);
     process.exit(1);
   }
 }

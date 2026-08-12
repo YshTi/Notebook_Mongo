@@ -1,401 +1,408 @@
 .form {
-    padding: 10px;
-    border: 1px solid var(--color-gray-200);
-    border-radius: 16px;
-    background: var(--color-white);
-    box-shadow:
-        0 1px 2px rgb(15 23 42 / 0.04),
-        0 10px 28px rgb(15 23 42 / 0.06);
+  padding: 10px;
+  border: 1px solid var(--color-gray-200);
+  border-radius: 16px;
+  background: var(--color-white);
+  box-shadow:
+    0 1px 2px rgb(15 23 42 / 0.04),
+    0 10px 28px rgb(15 23 42 / 0.06);
 }
 
 .header {
-    margin-bottom: 16px;
+  margin-bottom: 16px;
 }
 
 .checkboxField {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    color: var(--color-gray-700);
-    font-size: 14px;
-    font-weight: 600;
-    cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--color-gray-700);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
 }
 
 .checkboxField input {
-    width: 16px;
-    height: 16px;
-    accent-color: var(--color-error-dark);
+  width: 16px;
+  height: 16px;
+  accent-color: var(--color-error-dark);
 }
 
 .title {
-    margin: 0;
-    color: var(--color-gray-500);
-    font-size: 20px;
-    font-weight: 750;
-    line-height: 1.2;
+  margin: 0;
+  color: var(--color-gray-500);
+  font-size: 20px;
+  font-weight: 750;
+  line-height: 1.2;
 }
 
 .fields {
-    display: grid;
-    gap: 16px;
+  display: grid;
+  gap: 16px;
 }
 
 .field {
-    display: grid;
-    gap: 4px;
+  display: grid;
+  gap: 4px;
 }
 
 .labelRow {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
 }
 
 .label {
-    color: var(--color-gray-700);
-    font-size: 14px;
-    font-weight: 650;
+  color: var(--color-gray-700);
+  font-size: 14px;
+  font-weight: 650;
 }
 
 .optional {
-    margin-left: 7px;
-    color: var(--color-gray-400);
-    font-size: 12px;
-    font-weight: 500;
+  margin-left: 7px;
+  color: var(--color-gray-400);
+  font-size: 12px;
+  font-weight: 500;
 }
 
 .characterCount {
-    color: var(--color-gray-400);
-    font-size: 12px;
-    white-space: nowrap;
+  color: var(--color-gray-400);
+  font-size: 12px;
+  white-space: nowrap;
 }
 
 .characterCountError {
-    color: #ef4444; /* red-500 */
-    font-weight: 500;
+  color: #ef4444; /* red-500 */
+  font-weight: 500;
 }
 
 .input,
 .textarea {
-    width: 100%;
-    border: 1px solid var(--color-gray-300);
-    border-radius: 14px;
-    background: var(--color-white);
-    color: var(--color-gray-900);
-    font: inherit;
-    outline: none;
-    transition:
-        border-color 150ms ease,
-        box-shadow 150ms ease,
-        background-color 150ms ease;
+  width: 100%;
+  border: 1px solid var(--color-gray-300);
+  border-radius: 14px;
+  background: var(--color-white);
+  color: var(--color-gray-900);
+  font: inherit;
+  outline: none;
+  transition:
+    border-color 150ms ease,
+    box-shadow 150ms ease,
+    background-color 150ms ease;
 }
 
 .input {
-    min-height: 35px;
-    padding: 8px 14px;
+  min-height: 35px;
+  padding: 8px 14px;
 }
 
 .textarea {
-    min-height: 64px;
-    padding: 8px 14px;
-    resize: vertical;
-    line-height: 1.5;
+  min-height: 64px;
+  padding: 8px 14px;
+  resize: vertical;
+  line-height: 1.5;
 }
 
 .input::placeholder,
 .textarea::placeholder {
-    color: var(--color-gray-400);
+  color: var(--color-gray-400);
 }
 
 .input:hover,
 .textarea:hover {
-    border-color: var(--color-gray-400);
+  border-color: var(--color-gray-400);
 }
 
 .input:focus,
 .textarea:focus {
-    border-color: var(--color-primary);
-    box-shadow: 0 0 0 4px rgb(37 99 235 / 0.12);
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 4px rgb(37 99 235 / 0.12);
 }
 
 .input[aria-invalid="true"] {
-    border-color: var(--color-error-dark);
+  border-color: var(--color-error-dark);
 }
 
 .input[aria-invalid="true"]:focus {
-    box-shadow: 0 0 0 4px rgb(220 38 38 / 0.1);
+  box-shadow: 0 0 0 4px rgb(220 38 38 / 0.1);
 }
 
 .input:disabled {
-    cursor: not-allowed;
-    background: var(--color-gray-50);
-    opacity: 0.7;
+  cursor: not-allowed;
+  background: var(--color-gray-50);
+  opacity: 0.7;
 }
 
 /* React-Quill overrides */
 .quillEditor {
-    width: 100%;
+  width: 100%;
 }
 
 .quillEditor :global(.ql-toolbar) {
-    border: 1px solid var(--color-gray-300);
-    border-top-left-radius: 14px;
-    border-top-right-radius: 14px;
-    background: var(--color-gray-50);
-    font-family: inherit;
+  border: 1px solid var(--color-gray-300);
+  border-top-left-radius: 14px;
+  border-top-right-radius: 14px;
+  background: var(--color-gray-50);
+  font-family: inherit;
 }
 
 .quillEditor :global(.ql-container) {
-    border: 1px solid var(--color-gray-300);
-    border-bottom-left-radius: 14px;
-    border-bottom-right-radius: 14px;
-    background: var(--color-white);
-    font-family: inherit;
-    font-size: 16px;
-    color: var(--color-text-primary);
-    height: 180px;
+  border: 1px solid var(--color-gray-300);
+  border-bottom-left-radius: 14px;
+  border-bottom-right-radius: 14px;
+  background: var(--color-white);
+  font-family: inherit;
+  font-size: 16px;
+  color: var(--color-text-primary);
+  height: 180px;
 }
 
 .quillEditor.quillError :global(.ql-toolbar),
 .quillEditor.quillError :global(.ql-container) {
-    border-color: #ef4444; /* red-500 */
+  border-color: #ef4444; /* red-500 */
 }
 
 .quillEditor :global(.ql-editor) {
-    height: 100%;
+  height: 100%;
 }
 
 .priorityValue {
-    display: inline-flex;
-    min-width: 32px;
-    height: 32px;
-    align-items: center;
-    justify-content: center;
-    border-radius: 999px;
-    background: #eff6ff;
-    color: var(--color-primary-dark);
-    font-size: 14px;
-    font-weight: 750;
+  display: inline-flex;
+  min-width: 32px;
+  height: 32px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: #eff6ff;
+  color: var(--color-primary-dark);
+  font-size: 14px;
+  font-weight: 750;
 }
 
 .range {
-    width: 100%;
-    accent-color: var(--color-primary);
-    cursor: pointer;
+  width: 100%;
+  accent-color: var(--color-primary);
+  cursor: pointer;
 }
 
 .range:disabled {
-    cursor: not-allowed;
-    opacity: 0.6;
+  cursor: not-allowed;
+  opacity: 0.6;
 }
 
 .priorityScale {
-    display: flex;
-    justify-content: space-between;
-    gap: 16px;
-    color: var(--color-gray-400);
-    font-size: 11px;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  color: var(--color-gray-400);
+  font-size: 11px;
 }
 
 .error {
-    margin: 16px 0 0;
-    padding: 12px 14px;
-    border: 1px solid var(--color-error-200);
-    border-radius: 12px;
-    background: var(--color-error-50);
-    color: #b91c1c;
-    font-size: 14px;
-    line-height: 1.45;
+  margin: 16px 0 0;
+  padding: 12px 14px;
+  border: 1px solid var(--color-error-200);
+  border-radius: 12px;
+  background: var(--color-error-50);
+  color: #b91c1c;
+  font-size: 14px;
+  line-height: 1.45;
 }
 
 .actionsGroup {
-    display: flex;
-    gap: 16px;
-    margin-top: 16px;
+  display: flex;
+  gap: 16px;
+  margin-top: 16px;
 }
 
 .submitButton {
-    flex: 1;
-    padding: 13px;
-    border: 0;
-    border-radius: 8px;
-    background: var(--color-primary);
-    color: var(--color-white);
-    font: inherit;
-    font-size: 15px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: background-color 150ms ease;
+  flex: 1;
+  padding: 13px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--color-primary);
+  color: var(--color-white);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 150ms ease;
 }
 
 .submitButton:hover:not(:disabled) {
-    background: var(--color-primary-dark);
+  background: var(--color-primary-dark);
 }
 
 .submitButton:focus-visible {
-    outline: 3px solid rgb(37 99 235 / 0.3);
-    outline-offset: 3px;
+  outline: 3px solid rgb(37 99 235 / 0.3);
+  outline-offset: 3px;
 }
 
 .submitButton:disabled {
-    cursor: not-allowed;
-    background: #93c5fd;
-    box-shadow: none;
+  cursor: not-allowed;
+  background: #93c5fd;
+  box-shadow: none;
 }
 
 .cancelButton {
-    flex: 1;
-    padding: 13px;
-    border: 1px solid var(--color-gray-300);
-    border-radius: 8px;
-    background: transparent;
-    color: var(--color-gray-600);
-    font: inherit;
-    font-size: 15px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: background-color 150ms ease;
+  flex: 1;
+  padding: 13px;
+  border: 1px solid var(--color-gray-300);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--color-gray-600);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 150ms ease;
 }
 
 .cancelButton:hover:not(:disabled) {
-    background: var(--color-gray-100);
+  background: var(--color-gray-100);
 }
 
 .cancelButton:disabled {
-    cursor: not-allowed;
-    opacity: 0.5;
+  cursor: not-allowed;
+  opacity: 0.5;
 }
 
 @media (min-width: 768px) {
-    .form {
-        padding: 16px;
-        border-radius: 20px;
-    }
+  .form {
+    padding: 16px;
+    border-radius: 20px;
+  }
 
-    .priorityScale {
-        font-size: 12px;
-    }
+  .priorityScale {
+    font-size: 12px;
+  }
 
-    .submitButton {
-        font-size: 20px;
-    }
+  .submitButton {
+    font-size: 20px;
+  }
 
-    .cancelButton {
-        font-size: 20px;
-    }
+  .cancelButton {
+    font-size: 20px;
+  }
 }
 
 /* React Datepicker overrides */
 .form :global(.react-datepicker-wrapper),
 .form :global(.react-datepicker__input-container) {
-    display: block;
-    width: 100%;
+  display: block;
+  width: 100%;
 }
 
 .datePickerWrapper {
-    position: relative;
-    width: 100%;
+  position: relative;
+  width: 100%;
 }
 
 .calendarIcon {
-    position: absolute;
-    right: 14px;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 20px;
-    height: 20px;
-    fill: var(--color-primary-light);
-    pointer-events: none;
-    transition: fill 150ms ease;
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 20px;
+  height: 20px;
+  fill: var(--color-primary-light);
+  pointer-events: none;
+  transition: fill 150ms ease;
 }
 
 :global([data-theme="dark"]) .calendarIcon {
-    fill: #ffffff;
+  fill: #ffffff;
 }
 
 /* Custom Calendar Styling */
 .form :global(.react-datepicker) {
-    font-family: inherit;
-    border: 1px solid var(--color-gray-200);
-    border-radius: 12px;
-    box-shadow: 0 10px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
-    overflow: hidden;
+  font-family: inherit;
+  border: 1px solid var(--color-gray-200);
+  border-radius: 12px;
+  box-shadow:
+    0 10px 25px -5px rgb(0 0 0 / 0.1),
+    0 8px 10px -6px rgb(0 0 0 / 0.1);
+  overflow: hidden;
 }
 
 /* Blue Header */
 .form :global(.react-datepicker__header) {
-    background-color: var(--color-primary);
-    border-bottom: none;
-    padding-top: 12px;
+  background-color: var(--color-primary);
+  border-bottom: none;
+  padding-top: 12px;
 }
 
 /* Move popper closer to input since we removed the arrow */
 .form :global(.react-datepicker-popper) {
-    padding-bottom: 4px !important;
+  padding-bottom: 4px !important;
 }
 
 .form :global(.react-datepicker__current-month),
 .form :global(.react-datepicker-time__header),
 .form :global(.react-datepicker__day-name) {
-    color: var(--color-white) !important;
+  color: var(--color-white) !important;
 }
 
 .form :global(.react-datepicker__day--selected),
 .form :global(.react-datepicker__day--keyboard-selected) {
-    background-color: var(--color-primary) !important;
-    color: var(--color-white) !important;
+  background-color: var(--color-primary) !important;
+  color: var(--color-white) !important;
 }
 
 .inputError {
-    border-color: var(--color-error-dark) !important;
+  border-color: var(--color-error-dark) !important;
 }
 .inputError:focus {
-    box-shadow: 0 0 0 4px rgb(220 38 38 / 0.1) !important;
+  box-shadow: 0 0 0 4px rgb(220 38 38 / 0.1) !important;
 }
 
 /* Mobile responsiveness: perfect width matching */
 @media (max-width: 480px) {
-    .form :global(.react-datepicker-popper) {
-        width: 100% !important;
-        transform: none !important;
-        top: auto !important;
-        left: 0 !important;
-        right: 0 !important;
-        bottom: calc(100% + 4px) !important;
-        padding-bottom: 0 !important;
-    }
+  .form :global(.react-datepicker-popper) {
+    width: 100% !important;
+    transform: none !important;
+    top: auto !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: calc(100% + 4px) !important;
+    padding-bottom: 0 !important;
+  }
 
-    .form :global(.react-datepicker) {
-        width: 100%;
-        max-width: none;
-        display: flex;
-        flex-direction: column;
-    }
-    .form :global(.react-datepicker__month-container) {
-        width: 100%;
-    }
-    .form :global(.react-datepicker__time-container) {
-        width: 100% !important;
-        border-left: none !important;
-        border-top: 1px solid var(--color-gray-200);
-    }
-    .form :global(.react-datepicker__time-box) {
-        width: 100% !important;
-    }
-    .form :global(.react-datepicker__time-list) {
-        height: 120px !important;
-    }
-    .form :global(.react-datepicker__time-list-item) {
-        height: 40px !important;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-    }
-    
-    /* Reset navigation button on mobile */
-    .form :global(.react-datepicker__navigation--next--with-time:not(.react-datepicker__navigation--next--with-today-button)) {
-        right: 10px;
-    }
+  .form :global(.react-datepicker) {
+    width: 100%;
+    max-width: none;
+    display: flex;
+    flex-direction: column;
+  }
+  .form :global(.react-datepicker__month-container) {
+    width: 100%;
+  }
+  .form :global(.react-datepicker__time-container) {
+    width: 100% !important;
+    border-left: none !important;
+    border-top: 1px solid var(--color-gray-200);
+  }
+  .form :global(.react-datepicker__time-box) {
+    width: 100% !important;
+  }
+  .form :global(.react-datepicker__time-list) {
+    height: 120px !important;
+  }
+  .form :global(.react-datepicker__time-list-item) {
+    height: 40px !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Reset navigation button on mobile */
+  .form
+    :global(
+      .react-datepicker__navigation--next--with-time:not(
+        .react-datepicker__navigation--next--with-today-button
+      )
+    ) {
+    right: 10px;
+  }
 }

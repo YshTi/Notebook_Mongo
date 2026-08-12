@@ -1,12 +1,6 @@
 "use client";
 
-import {
-  KeyboardEvent,
-  useEffect,
-  useId,
-  useRef,
-  useState,
-} from "react";
+import { KeyboardEvent, useEffect, useId, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 
 import { IconArrowDown, IconArrowUp } from "@/components/icons/icons";
@@ -78,9 +72,7 @@ export function Dropdown({
     setIsOpen(false);
   };
 
-  const handleTriggerKeyDown = (
-    event: KeyboardEvent<HTMLButtonElement>,
-  ) => {
+  const handleTriggerKeyDown = (event: KeyboardEvent<HTMLButtonElement>) => {
     if (
       event.key === "ArrowDown" ||
       event.key === "Enter" ||
@@ -111,10 +103,7 @@ export function Dropdown({
   };
 
   return (
-    <div
-      ref={dropdownRef}
-      className={`${css.dropdown} ${className}`}
-    >
+    <div ref={dropdownRef} className={`${css.dropdown} ${className}`}>
       <button
         type="button"
         className={[
@@ -162,10 +151,7 @@ export function Dropdown({
                 <li key={option.value} role="presentation">
                   <button
                     type="button"
-                    className={[
-                      css.option,
-                      isSelected ? css.optionActive : "",
-                    ]
+                    className={[css.option, isSelected ? css.optionActive : ""]
                       .filter(Boolean)
                       .join(" ")}
                     role="option"

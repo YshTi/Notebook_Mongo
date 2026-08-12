@@ -19,7 +19,13 @@ function getPriorityClass(styles: Record<string, string>, level?: number) {
   return styles.lowPriority;
 }
 
-export function Modal({ title, onClose, priorityText, priorityLevel, children }: ModalProps) {
+export function Modal({
+  title,
+  onClose,
+  priorityText,
+  priorityLevel,
+  children,
+}: ModalProps) {
   const backdropRef = useRef<HTMLDivElement>(null);
   const [mounted, setMounted] = useState(false);
 
@@ -57,7 +63,11 @@ export function Modal({ title, onClose, priorityText, priorityLevel, children }:
   if (!mounted) return null;
 
   return createPortal(
-    <div className={styles.backdrop} ref={backdropRef} onClick={handleBackdropClick}>
+    <div
+      className={styles.backdrop}
+      ref={backdropRef}
+      onClick={handleBackdropClick}
+    >
       <div className={styles.taskItem}>
         <div className={styles.topBar}>
           <div className={styles.topBarLeft}>
@@ -65,20 +75,24 @@ export function Modal({ title, onClose, priorityText, priorityLevel, children }:
           </div>
           <div className={styles.topBarRight}>
             {priorityText && (
-              <span className={`${styles.priorityBadge} ${getPriorityClass(styles, priorityLevel)}`}>
+              <span
+                className={`${styles.priorityBadge} ${getPriorityClass(styles, priorityLevel)}`}
+              >
                 {priorityText}
               </span>
             )}
-            <button className={styles.closeButton} onClick={onClose} aria-label="Close">
+            <button
+              className={styles.closeButton}
+              onClick={onClose}
+              aria-label="Close"
+            >
               ✕
             </button>
           </div>
         </div>
-        <div className={styles.content}>
-          {children}
-        </div>
+        <div className={styles.content}>{children}</div>
       </div>
     </div>,
-    document.body
+    document.body,
   );
 }

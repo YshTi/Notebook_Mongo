@@ -36,7 +36,10 @@ export function ThemeToggle() {
 
         {/* Static Icons (rendered on top of the track/thumb) */}
         <Icon name="icon-sun" className={`${styles.bgIcon} ${styles.bgSun}`} />
-        <Icon name="icon-moon" className={`${styles.bgIcon} ${styles.bgMoon}`} />
+        <Icon
+          name="icon-moon"
+          className={`${styles.bgIcon} ${styles.bgMoon}`}
+        />
       </span>
     </button>
   );

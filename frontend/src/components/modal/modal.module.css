@@ -1,130 +1,134 @@
 .backdrop {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
-    background-color: rgba(0, 0, 0, 0.5);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    z-index: 1000;
-    padding: 16px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 16px;
 }
 
 .content {
-    padding: 10px;
+  padding: 10px;
 }
 
 .taskItem {
-    display: flex;
-    flex-direction: column;
-    background-color: var(--color-white);
-    border: 1px solid var(--color-gray-200);
-    border-radius: 6px; 
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
-    position: relative;
-    width: 100%;
-    max-width: 375px;
-    max-height: 90vh;
-    animation: slideUp 200ms ease-out;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-white);
+  border: 1px solid var(--color-gray-200);
+  border-radius: 6px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  position: relative;
+  width: 100%;
+  max-width: 375px;
+  max-height: 90vh;
+  animation: slideUp 200ms ease-out;
 }
 
 @media (min-width: 768px) {
-    .content {
-        padding: 24px;
-    }
-    
-    .taskItem {
-        max-width: 600px;
-    }
+  .content {
+    padding: 24px;
+  }
+
+  .taskItem {
+    max-width: 600px;
+  }
 }
 
 @media (min-width: 1024px) {
-    .taskItem {
-        max-width: 740px;
-    }
+  .taskItem {
+    max-width: 740px;
+  }
 }
 
 @keyframes slideUp {
-    from {
-        opacity: 0;
-        transform: translateY(20px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .topBar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 13px 19px;
-    background: linear-gradient(135deg, var(--color-primary-lighter) 0%, var(--color-primary-light) 100%);
-    color: var(--color-white);
-    border-bottom: 1px solid rgb(0 0 0 / 0.05);
-    border-top-left-radius: 6px;
-    border-top-right-radius: 6px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 13px 19px;
+  background: linear-gradient(
+    135deg,
+    var(--color-primary-lighter) 0%,
+    var(--color-primary-light) 100%
+  );
+  color: var(--color-white);
+  border-bottom: 1px solid rgb(0 0 0 / 0.05);
+  border-top-left-radius: 6px;
+  border-top-right-radius: 6px;
 }
 
 .topBarLeft,
 .topBarRight {
-    display: flex;
-    align-items: center;
-    gap: 13px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
 }
 
 .titleText {
-    font-size: 22px;
-    font-weight: 700;
+  font-size: 22px;
+  font-weight: 700;
 }
 
 .priorityBadge {
-    color: var(--color-white);
-    padding: 4px 10px;
-    border-radius: 4px;
-    font-size: 12px;
-    font-weight: 700;
-    text-transform: uppercase;
+  color: var(--color-white);
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
 }
 
 .lowPriority {
-    background: #059669;
+  background: #059669;
 }
 
 .mediumPriority {
-    background: #f59e0b;
+  background: #f59e0b;
 }
 
 .highPriority {
-    background: var(--color-error);
+  background: var(--color-error);
 }
 
 .closeButton {
-    background: transparent;
-    border: none;
-    color: var(--color-white);
-    font-size: 19px;
-    font-weight: bold;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 32px;
-    height: 32px;
-    border-radius: 50%;
-    transition: background-color 150ms ease;
+  background: transparent;
+  border: none;
+  color: var(--color-white);
+  font-size: 19px;
+  font-weight: bold;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  transition: background-color 150ms ease;
 }
 
 .closeButton:hover {
-    background-color: rgba(255, 255, 255, 0.2);
+  background-color: rgba(255, 255, 255, 0.2);
 }
 
 .content {
-    display: flex;
-    flex-direction: column;
-    flex: 1;
-    overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  overflow-y: auto;
 }

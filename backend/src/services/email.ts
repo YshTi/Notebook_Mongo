@@ -1,30 +1,34 @@
-import { settings } from '../config/index.js';
+import { settings } from "../config/index.js";
 
-export async function sendVerificationEmail(toEmail: string, name: string | null, token: string): Promise<void> {
+export async function sendVerificationEmail(
+  toEmail: string,
+  name: string | null,
+  token: string,
+): Promise<void> {
   const confirmUrl = `${settings.backendUrl}/api/auth/confirm/${token}`;
   const displayName = name || toEmail;
 
   if (!settings.brevoApiKey) {
-    console.log('\n' + '='.repeat(80));
-    console.log('BREVO_API_KEY is not set. Transactional email simulated.');
+    console.log("\n" + "=".repeat(80));
+    console.log("BREVO_API_KEY is not set. Transactional email simulated.");
     console.log(`Recipient: ${toEmail} (${displayName})`);
     console.log(`Verification link: ${confirmUrl}`);
-    console.log('='.repeat(80) + '\n');
+    console.log("=".repeat(80) + "\n");
     return;
   }
 
-  const url = 'https://api.brevo.com/v3/smtp/email';
+  const url = "https://api.brevo.com/v3/smtp/email";
   const headers = {
-    'api-key': settings.brevoApiKey,
-    'content-type': 'application/json',
-    'accept': 'application/json',
+    "api-key": settings.brevoApiKey,
+    "content-type": "application/json",
+    accept: "application/json",
   };
-  const senderEmail = settings.brevoSenderEmail || 'no-reply@taskmanager.local';
+  const senderEmail = settings.brevoSenderEmail || "no-reply@taskmanager.local";
 
   const payload = {
-    sender: { name: 'Task Manager App', email: senderEmail },
+    sender: { name: "Task Manager App", email: senderEmail },
     to: [{ email: toEmail, name: displayName }],
-    subject: 'Confirm your email - Task Manager',
+    subject: "Confirm your email - Task Manager",
     htmlContent: `
       <html>
         <body style="font-family: sans-serif; line-height: 1.5; color: #333;">
@@ -47,16 +51,20 @@ export async function sendVerificationEmail(toEmail: string, name: string | null
 
   try {
     const res = await fetch(url, {
-      method: 'POST',
+      method: "POST",
       headers,
       body: JSON.stringify(payload),
     });
 
     if (!res.ok) {
-      throw new Error(`SMTP API returned status ${res.status}: ${await res.text()}`);
+      throw new Error(
+        `SMTP API returned status ${res.status}: ${await res.text()}`,
+      );
     }
 
-    console.log(`Verification email successfully sent to ${toEmail} via Brevo API.`);
+    console.log(
+      `Verification email successfully sent to ${toEmail} via Brevo API.`,
+    );
   } catch (error) {
     console.error(`Error sending email to ${toEmail} via Brevo API:`, error);
     console.log(`FALLBACK LINK: ${confirmUrl}`);

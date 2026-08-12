@@ -1,7 +1,7 @@
-import { Request, Response, NextFunction } from 'express';
-import jwt from 'jsonwebtoken';
-import { settings } from '../config/index.js';
-import { User, IUser } from '../models/User.js';
+import { Request, Response, NextFunction } from "express";
+import jwt from "jsonwebtoken";
+import { settings } from "../config/index.js";
+import { User, IUser } from "../models/User.js";
 
 // Extend Request type to include user and token
 declare global {
@@ -13,7 +13,11 @@ declare global {
   }
 }
 
-export async function getOptionalCurrentUser(req: Request, res: Response, next: NextFunction) {
+export async function getOptionalCurrentUser(
+  req: Request,
+  res: Response,
+  next: NextFunction,
+) {
   let token: string | undefined;
 
   // 1. Check HttpOnly cookie
@@ -23,7 +27,7 @@ export async function getOptionalCurrentUser(req: Request, res: Response, next: 
 
   // 2. Check Authorization header
   const authHeader = req.headers.authorization;
-  if (!token && authHeader && authHeader.startsWith('Bearer ')) {
+  if (!token && authHeader && authHeader.startsWith("Bearer ")) {
     token = authHeader.substring(7);
   }
 
@@ -33,7 +37,9 @@ export async function getOptionalCurrentUser(req: Request, res: Response, next: 
   }
 
   try {
-    const decoded = jwt.verify(token, settings.jwtSecretKey) as { sub?: string };
+    const decoded = jwt.verify(token, settings.jwtSecretKey) as {
+      sub?: string;
+    };
     if (!decoded.sub) {
       req.user = null;
       return next();
@@ -55,7 +61,11 @@ export async function getOptionalCurrentUser(req: Request, res: Response, next: 
   }
 }
 
-export async function getCurrentUser(req: Request, res: Response, next: NextFunction) {
+export async function getCurrentUser(
+  req: Request,
+  res: Response,
+  next: NextFunction,
+) {
   if (req.user === undefined) {
     await new Promise<void>((resolve) => {
       getOptionalCurrentUser(req, res, () => resolve());
@@ -63,7 +73,7 @@ export async function getCurrentUser(req: Request, res: Response, next: NextFunc
   }
 
   if (!req.user) {
-    return res.status(401).json({ detail: 'Not authenticated' });
+    return res.status(401).json({ detail: "Not authenticated" });
   }
   next();
 }
