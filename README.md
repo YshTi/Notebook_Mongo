@@ -27,7 +27,7 @@ This project is built using professional, scalable backend and frontend software
 ### 1. Security-First Authentication
 
 - **HttpOnly Cookies:** To protect against Cross-Site Scripting (XSS) attacks, JWT authentication tokens are stored in secure `HttpOnly`, `SameSite=Lax` cookies rather than local storage.
-- **Cryptographic Hashing:** User passwords are encrypted on the server using `bcrypt` (via `passlib`) before database insertion.
+- **Cryptographic Hashing:** User passwords are encrypted on the server using `bcryptjs` before database insertion.
 - **CORS Origin Sanitization:** Backend handles strict CORS origin checks, automatically parsing and sanitizing trailing slashes from environment origins to guarantee robust cloud communication.
 
 ### 2. Email Validation & State Management
@@ -40,14 +40,14 @@ This project is built using professional, scalable backend and frontend software
 - **Vanilla CSS Variables:** Avoided bloated framework packages (like Tailwind CSS) in favor of lightweight **CSS Modules** and **CSS Custom Properties**. This achieves instantaneous theme toggle execution (Light/Dark mode) with zero runtime performance hits.
 - **Framer Motion Layouts:** Modals, zoom overlays, and list updates use hardware-accelerated grid transitions for a premium, native-like user experience.
 
-### 4. Relational Database & Migration Strategy
+### 4. NoSQL Database & Sequential ID Strategy
 
-- **Alembic Migration Tracking:** Database schemas are structured and modified using version-controlled **Alembic** migration history, rather than development-only auto-creation.
-- **Nullable Foreign Key Mapping:** Public tasks are separated from private tasks using a nullable `user_id` foreign key. This allows guest visitors to play with the interface safely, while keeping registered user workspaces fully isolated and secure.
+- **Auto-Increment Counters:** To maintain 100% compatibility with the React/Next.js frontend without requiring extensive type refactoring, we use a MongoDB collection tracking sequence counters. When a new task or user is created, a Mongoose pre-save hook atomically increments and assigns a numeric `id` (e.g. 1, 2, 3).
+- **Public/Private Scoping:** Public tasks are separated from private tasks using a nullable `user_id` foreign key. This allows guest visitors to play with the interface safely, while keeping registered user workspaces fully isolated and secure.
 
 ### 5. Automated Regression & Integration Tests
 
-- **SQLite Test Isolation:** Implemented an automated test suite utilizing an in-memory SQLite database, guaranteeing that test runs are extremely fast, fully isolated, and side-effect free.
+- **In-Memory MongoDB Isolation:** Implemented an automated test suite utilizing `mongodb-memory-server`, guaranteeing that test runs are extremely fast, fully isolated, and side-effect free.
 - **Full API Lifecycle Verification:** Covers 29 distinct scenarios including token-based authentication guards (via HttpOnly cookies), guest workspace scoping, input validation (e.g. priority range 1-10, timezone-aware future deadlines), and state tracking.
 
 ---
@@ -62,11 +62,10 @@ This project is built using professional, scalable backend and frontend software
 
 ### Backend
 
-- **Framework:** FastAPI (Python)
-- **Database:** PostgreSQL (with SQLAlchemy ORM)
-- **Migrations:** Alembic
+- **Framework:** Express.js (Node.js, TypeScript)
+- **Database:** MongoDB (Mongoose ORM)
 - **Mail Service:** Brevo Transactional Mail API
-- **Auth:** JSON Web Tokens (JWT) & bcrypt hashing
+- **Auth:** JSON Web Tokens (JWT), Cookies & bcryptjs hashing
 
 ---
 
@@ -75,24 +74,30 @@ This project is built using professional, scalable backend and frontend software
 ```mermaid
 erDiagram
     User {
-        integer id PK
+        integer id UK "auto-increment"
         string email UK
-        string name
+        string pending_email
         string hashed_password
         boolean is_verified
-        string pending_email
+        string verification_token
         datetime created_at
     }
     Task {
-        integer id PK
+        integer id UK "auto-increment"
+        integer user_id FK "nullable (null indicates public guest task)"
         string title
         string description
         integer priority
         boolean is_urgent
         boolean is_done
+        datetime completed_at
         datetime deadline
-        integer user_id FK "nullable (null indicates public guest task)"
         datetime created_at
+        datetime updated_at
+    }
+    Counter {
+        string _id PK "sequence name (userId/taskId)"
+        integer seq
     }
     User ||--o{ Task : "owns"
 ```
@@ -108,7 +113,7 @@ erDiagram
 Create a `.env` file in the `backend/` directory:
 
 ```env
-DATABASE_URL=postgresql://<user>:<password>@localhost:5432/<dbname>
+DATABASE_URL=mongodb+srv://<username>:<password>@<cluster>.mongodb.net/<dbname>?retryWrites=true&w=majority
 FRONTEND_URL=http://localhost:3000
 BACKEND_URL=http://localhost:8000
 BREVO_API_KEY=your_brevo_api_key_here
@@ -132,26 +137,17 @@ NEXT_PUBLIC_API_URL=http://localhost:8000
    ```bash
    cd backend
    ```
-2. Create and activate a Python virtual environment:
+2. Install dependencies:
    ```bash
-   python -m venv .venv
-   source .venv/bin/activate  # On Windows: .venv\Scripts\activate
+   npm install
    ```
-3. Install dependencies:
+3. (Optional) Seed the database with public interactive guest tasks:
    ```bash
-   pip install -r requirements.txt
+   npm run seed
    ```
-4. Run migrations to initialize the local database:
+4. Start the Express development server:
    ```bash
-   alembic upgrade head
-   ```
-5. _(Optional)_ Seed the database with the public interactive tutorial tasks:
-   ```bash
-   python seed_public_tasks.py
-   ```
-6. Start the FastAPI development server:
-   ```bash
-   uvicorn app.main:app --reload
+   npm run dev
    ```
 
 #### Step 2: Run the Frontend Server
@@ -172,14 +168,13 @@ NEXT_PUBLIC_API_URL=http://localhost:8000
 
 #### Step 3: Run the Backend Test Suite
 
-To verify the API integrity, authentication guards, and database constraints, run the automated test suite:
+To verify the API integrity, authentication guards, and database constraints, run the automated integration test suite:
 
 1. Navigate to the backend directory:
    ```bash
    cd backend
    ```
-2. Activate your virtual environment and run the test suite:
+2. Run the test suite:
    ```bash
-   source .venv/bin/activate
-   pytest -v
+   npm test
    ```
