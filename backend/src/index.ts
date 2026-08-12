@@ -1,10 +1,12 @@
 import express from "express";
 import cors from "cors";
 import cookieParser from "cookie-parser";
+import swaggerUi from "swagger-ui-express";
 import { settings } from "./config/index.js";
 import { connectDB } from "./config/db.js";
 import authRouter from "./routes/auth.js";
 import tasksRouter from "./routes/tasks.js";
+import { swaggerDocument } from "./config/swagger.js";
 
 const app = express();
 
@@ -36,6 +38,9 @@ app.use(express.json());
 // Routes
 app.use("/api/auth", authRouter);
 app.use("/tasks", tasksRouter);
+
+// API Documentation
+app.use("/docs", swaggerUi.serve, swaggerUi.setup(swaggerDocument));
 
 // Root
 app.get("/", (req, res) => {
