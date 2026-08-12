@@ -1,0 +1,291 @@
+.page {
+    min-height: 100vh;
+    padding: 24px 20px;
+    background:
+        radial-gradient(circle at top right,
+            rgb(63 111 159 / 35%),
+            transparent 520px),
+        var(--color-gray-50);
+}
+
+.container {
+    width: min(1180px, 100%);
+    margin: 0 auto;
+}
+
+.header {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 32px;
+    margin: 32px 0;
+}
+
+.eyebrow {
+    margin: 0;
+    color: var(--color-primary);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.titleWrapper {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 6px 0 0;
+}
+
+.title {
+    margin: 0;
+    color: var(--color-gray-900);
+    font-size: clamp(35px, 5vw, 64px);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.04em;
+}
+
+.subtitle {
+    margin: 13px 0 0;
+    color: var(--color-gray-500);
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+.layout {
+    display: block;
+}
+
+.controlsHeader {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 16px;
+    padding: 16px;
+    border: 1px solid var(--color-gray-200);
+    border-radius: 16px;
+    background: var(--color-white);
+    box-shadow: 0 1px 3px rgb(15 23 42 / 0.05);
+}
+
+.searchPart {
+    width: 100%;
+}
+
+.filtersPart {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+}
+
+.addTaskButton {
+    background: var(--color-primary);
+    color: var(--color-white);
+    border: none;
+    border-radius: 50%;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 24px;
+    line-height: 1;
+    font-weight: 400;
+    cursor: pointer;
+    transition: background-color 150ms ease, transform 150ms ease;
+    box-shadow: 0 4px 6px -1px rgb(37 99 235 / 0.2);
+}
+
+.addTaskButton:hover {
+    background: var(--color-primary-dark);
+    transform: translateY(-2px);
+}
+
+.content {
+    min-width: 0;
+}
+
+.taskList {
+    display: grid;
+    gap: 14px;
+}
+
+.error {
+    margin-bottom: 16px;
+    padding: 14px 16px;
+    border: 1px solid var(--color-error-200);
+    border-radius: 14px;
+    background: var(--color-error-50);
+    color: #b91c1c;
+    font-size: 14px;
+}
+
+.stateCard {
+    padding: 48px 24px;
+    border: 1px dashed var(--color-gray-300);
+    border-radius: 16px;
+    background: rgb(255 255 255 / 0.8);
+    color: var(--color-gray-500);
+    text-align: center;
+}
+
+.stateTitle {
+    margin: 0;
+    color: var(--color-gray-700);
+    font-size: 18px;
+}
+
+.stateText {
+    margin: 6px 0 0;
+    font-size: 14px;
+}
+
+@media (min-width: 768px) {
+    .page {
+        padding: 32px 40px;
+    }
+    
+    .controlsHeader {
+        flex-direction: row;
+        align-items: center;
+    }
+
+    .searchPart {
+        flex: 1;
+    }
+
+    .filtersPart {
+        width: auto;
+    }
+
+    .addTaskButton {
+        width: 48px;
+        height: 48px;
+        font-size: 35px;
+    }
+}
+
+@media (min-width: 1024px) {
+    .page {
+        padding: 48px 64px;
+    }
+    
+    .header {
+        flex-direction: row;
+        align-items: flex-end;
+    }
+}
+
+.demoBanner {
+    width: 100%;
+    background-color: rgba(245, 158, 11, 0.12);
+    border-bottom: 1px solid rgba(245, 158, 11, 0.25);
+    color: #b45309;
+    padding: 10px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+.verifyBanner {
+    width: 100%;
+    background-color: rgba(239, 68, 68, 0.1);
+    border-bottom: 1px solid rgba(239, 68, 68, 0.2);
+    color: #b91c1c;
+    padding: 10px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+.bannerLink {
+    color: inherit;
+    text-decoration: underline;
+    font-weight: 700;
+}
+
+.bannerLink:hover {
+    color: var(--color-gray-900);
+}
+
+.topHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.authSection {
+    display: flex;
+    align-items: center;
+}
+
+.userInfo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 13px;
+}
+
+.userGreet {
+    font-weight: 600;
+    color: var(--color-gray-600);
+}
+
+.profileLink {
+    color: var(--color-primary);
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.profileLink:hover {
+    text-decoration: underline;
+}
+
+.logoutBtn {
+    background: none;
+    border: 1px solid var(--color-gray-300);
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--color-gray-600);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.logoutBtn:hover {
+    background-color: var(--color-gray-100);
+    color: var(--color-error);
+    border-color: var(--color-error-200);
+}
+
+.authLinks {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.authLink {
+    color: var(--color-primary);
+    text-decoration: none;
+}
+
+.authLink:hover {
+    text-decoration: underline;
+}
+
+.separator {
+    color: var(--color-gray-300);
+    user-select: none;
+}
