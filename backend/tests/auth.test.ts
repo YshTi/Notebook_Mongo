@@ -1,4 +1,12 @@
 import request from "supertest";
+import {
+  describe,
+  test,
+  expect,
+  beforeAll,
+  afterAll,
+  beforeEach,
+} from "@jest/globals";
 import { app } from "../src/index.js";
 import { connectTestDB, closeTestDB, clearTestDB } from "./setup.js";
 import { User } from "../src/models/User.js";
@@ -136,8 +144,8 @@ describe("Authentication API", () => {
     expect(res.body.email).toBe("testuser@example.com");
   });
 
-  test('GET /api/auth/me - unauthenticated', async () => {
-    const res = await request(app).get('/api/auth/me');
+  test("GET /api/auth/me - unauthenticated", async () => {
+    const res = await request(app).get("/api/auth/me");
     expect(res.status).toBe(200);
     expect(res.body).toBeNull();
   });

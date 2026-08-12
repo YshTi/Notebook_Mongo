@@ -145,7 +145,7 @@ router.post("/logout", async (req: Request, res: Response) => {
 });
 
 // 4. GET /me
-router.get('/me', getOptionalCurrentUser, (req: Request, res: Response) => {
+router.get("/me", getOptionalCurrentUser, (req: Request, res: Response) => {
   if (!req.user) {
     return res.json(null);
   }
